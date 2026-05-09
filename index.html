@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)https://love-letter-reveal-9.preview.emergentagent.com/carta_de_amor.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Nany — Una carta de amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Para Nany — Una carta de amor_files/css2" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  background: #1a0610;
+  color: #f6e9d7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Scene background ===== */
+.scene {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255,195,140,0.18) 0%, rgba(120,20,45,0) 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(40,5,18,1) 0%, rgba(20,4,12,1) 70%),
+    linear-gradient(180deg, #2a0613 0%, #1a040d 60%, #0e0208 100%);
+}
+.scene::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95   0 0 0 0 0.85   0 0 0 0 0.7   0 0 0 0.45 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: .06; mix-blend-mode: overlay; pointer-events: none; z-index: 1;
+}
+.glow-orb {
+  position: absolute; left: 50%; top: 42%;
+  transform: translate(-50%, -50%);
+  width: 720px; height: 720px;
+  background: radial-gradient(circle, rgba(255,180,130,.25) 0%, rgba(255,120,90,.08) 35%, rgba(0,0,0,0) 70%);
+  filter: blur(20px); pointer-events: none; z-index: 1;
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%,100% { opacity:.85; transform: translate(-50%,-50%) scale(1); }
+  50%     { opacity:1;   transform: translate(-50%,-50%) scale(1.06); }
+}
+
+/* ===== Petals & sparkles ===== */
+.petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+.petal {
+  position: absolute; top: -40px;
+  opacity: .85;
+  animation: fall linear infinite;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.35));
+}
+@keyframes fall {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+  100% { transform: translate3d(40px, 110vh, 0) rotate(540deg); }
+}
+.sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,220,170,.95), rgba(255,180,120,0));
+  animation: drift 9s linear infinite;
+  pointer-events: none;
+}
+@keyframes drift {
+  0%   { transform: translateY(110vh) scale(.5); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+}
+
+/* ===== Stage / Envelope ===== */
+.stage {
+  position: relative; z-index: 5;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 4rem 1.25rem;
+}
+.envelope-wrap {
+  position: relative;
+  width: min(560px, 92vw);
+  aspect-ratio: 16 / 11;
+  perspective: 1400px;
+  animation: emerge 1.6s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes emerge {
+  0%   { transform: translateY(60vh) scale(.6); opacity: 0; filter: blur(10px); }
+  60%  { opacity: 1; filter: blur(0); }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.envelope {
+  position: absolute; inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f4e4c8 0%, #e9d5b3 100%);
+  box-shadow:
+    0 30px 80px -20px rgba(0,0,0,.65),
+    0 8px 24px -8px rgba(255,130,90,.25),
+    inset 0 0 0 1px rgba(120,70,40,.2);
+  transition: opacity .9s ease 1.4s, transform .9s ease 1.4s;
+}
+.envelope-body { position: absolute; inset: 0; overflow: hidden; border-radius: 6px; }
+.envelope-body::before, .envelope-body::after {
+  content: ""; position: absolute;
+  background: linear-gradient(180deg, #e7d2ad 0%, #d8bf95 100%);
+}
+.envelope-body::before {
+  left: 0; top: 0; width: 50%; height: 100%;
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+  box-shadow: inset -1px 0 0 rgba(140,90,50,.25);
+}
+.envelope-body::after {
+  right: 0; top: 0; width: 50%; height: 100%;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  box-shadow: inset 1px 0 0 rgba(140,90,50,.25);
+}
+.envelope-flap {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 60%;
+  background: linear-gradient(180deg, #efdcb8 0%, #d9bf94 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 1.1s cubic-bezier(.65,0,.35,1);
+  z-index: 6;
+  box-shadow: 0 6px 12px -6px rgba(0,0,0,.4);
+}
+.envelope.opened .envelope-flap { transform: rotateX(180deg); }
+.envelope.opened { opacity: .18; transform: scale(.92); }
+
+/* Gold corners */
+.gold-accent { position: absolute; width: 64px; height: 64px; pointer-events: none; opacity: .85; z-index: 7; }
+.gold-accent.tl { top: 8px; left: 8px; }
+.gold-accent.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+.gold-accent.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.gold-accent.br { bottom: 8px; right: 8px; transform: scale(-1,-1); }
+
+/* Wax seal button */
+.seal {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110px; height: 110px;
+  border-radius: 50%; border: none; cursor: pointer; z-index: 9;
+  background: radial-gradient(circle at 30% 28%, #c0354c 0%, #8a1530 45%, #4f0817 100%);
+  box-shadow:
+    0 14px 30px -8px rgba(120,10,30,.85),
+    inset 0 -6px 14px rgba(0,0,0,.45),
+    inset 0 6px 12px rgba(255,200,200,.25);
+  color: #f6d8a8;
+  font-family: "Italiana", serif;
+  font-size: 28px; letter-spacing: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .35s ease, box-shadow .35s ease;
+  animation: sealPulse 2.4s ease-in-out infinite;
+}
+.seal::before {
+  content: ""; position: absolute; inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(212,175,110,.6);
+  animation: spin 18s linear infinite;
+}
+.seal:hover  { transform: translate(-50%,-50%) scale(1.06); }
+.seal:active { transform: translate(-50%,-50%) scale(.96); }
+.envelope.opened .seal {
+  opacity: 0; pointer-events: none;
+  transform: translate(-50%,-50%) scale(.5);
+  transition: opacity .5s ease, transform .5s ease;
+  animation: none;
+}
+@keyframes sealPulse {
+  0%,100% { box-shadow: 0 14px 30px -8px rgba(120,10,30,.85), inset 0 -6px 14px rgba(0,0,0,.45), inset 0 6px 12px rgba(255,200,200,.25), 0 0 0 0 rgba(212,80,100,.5); }
+  50%     { box-shadow: 0 14px 30px -8px rgba(120,10,30,.85), inset 0 -6px 14px rgba(0,0,0,.45), inset 0 6px 12px rgba(255,200,200,.25), 0 0 0 22px rgba(212,80,100,0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.hint {
+  position: absolute; bottom: -56px; left: 50%; transform: translateX(-50%);
+  font-family: "Italiana", serif;
+  letter-spacing: 4px; text-transform: uppercase;
+  font-size: 11px; color: rgba(246,233,215,.6);
+  white-space: nowrap; animation: hintFloat 2.6s ease-in-out infinite;
+}
+@keyframes hintFloat {
+  0%,100% { transform: translate(-50%,0); opacity: .55; }
+  50%     { transform: translate(-50%,4px); opacity: .95; }
+}
+
+/* ===== Letter ===== */
+.letter {
+  position: fixed; left: 50%; top: 50%;
+  transform: translate(-50%, 35vh) scale(.7);
+  width: min(640px, 94vw);
+  max-height: 88vh; overflow-y: auto;
+  background:
+    radial-gradient(ellipse at top, rgba(255,240,220,.6), transparent 60%),
+    linear-gradient(180deg, #fbf3df 0%, #f3e6c8 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.4   0 0 0 0 0.25   0 0 0 0.13 0'/></filter><rect width='100%25' height='100%25' filter='url(%23p)'/></svg>");
+  border-radius: 4px;
+  padding: 56px 44px 48px;
+  box-shadow:
+    0 60px 120px -30px rgba(0,0,0,.8),
+    0 20px 40px -20px rgba(255,130,90,.25),
+    inset 0 0 0 1px rgba(140,95,55,.15);
+  color: #3a1d12;
+  z-index: 20; opacity: 0; pointer-events: none;
+}
+.letter.show {
+  animation: letterReveal 1.4s cubic-bezier(.22,1,.36,1) .6s forwards;
+  pointer-events: auto;
+}
+@keyframes letterReveal {
+  0%   { opacity: 0; transform: translate(-50%, 35vh) scale(.7); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.letter::before, .letter::after {
+  content: ""; position: absolute; left: 18px; right: 18px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(140,95,55,.45), transparent);
+}
+.letter::before { top: 22px; }
+.letter::after  { bottom: 22px; }
+.letter h1 {
+  font-family: "Great Vibes", "Pinyon Script", cursive;
+  font-size: clamp(48px, 7vw, 78px);
+  color: #8a1f3c; text-align: center;
+  margin: 0 0 4px; line-height: 1;
+  text-shadow: 0 1px 0 rgba(255,240,220,.6);
+}
+.letter .ornament {
+  text-align: center; color: #b88a4a;
+  letter-spacing: 12px; font-size: 14px; margin-bottom: 22px;
+}
+.letter h2 {
+  font-family: "Italiana", serif;
+  font-size: clamp(20px, 2.4vw, 26px);
+  text-align: center; color: #5a1b2c;
+  letter-spacing: 6px; text-transform: uppercase;
+  margin: 0 0 26px;
+}
+.letter p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(16px, 1.8vw, 19px);
+  line-height: 1.85; text-align: justify;
+  margin: 0 0 16px; font-weight: 500;
+}
+.letter p.first::first-letter {
+  font-family: "Great Vibes", cursive;
+  font-size: 3.2em; float: left;
+  line-height: .85; padding: 6px 10px 0 0;
+  color: #8a1f3c;
+}
+.letter .signature {
+  margin-top: 30px; text-align: right;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(34px, 4.2vw, 50px);
+  color: #8a1f3c; line-height: 1;
+}
+.letter .signature small {
+  display: block;
+  font-family: "Italiana", serif;
+  font-size: 12px; color: #6a3a22;
+  letter-spacing: 6px; text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* ===== Hearts burst ===== */
+.hearts { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
+.heart {
+  position: absolute; bottom: 35%; left: 50%;
+  filter: drop-shadow(0 6px 12px rgba(217,74,106,.5));
+  animation: heartFloat 4s ease-out forwards;
+  opacity: 0;
+}
+@keyframes heartFloat {
+  0%   { opacity: 0; transform: translate(-50%, 0) scale(.4) rotate(0); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), -110vh) scale(var(--scale,1)) rotate(var(--rot,30deg)); }
+}
+
+/* ===== Floating buttons ===== */
+.icon-btn {
+  position: fixed; top: 22px; width: 44px; height: 44px;
+  border-radius: 999px;
+  background: rgba(255,240,220,.07);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212,175,110,.35);
+  color: #f6e0b8;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 30;
+  transition: transform .25s ease, background .25s ease, border-color .25s ease;
+}
+.icon-btn:hover { transform: scale(1.08); background: rgba(255,240,220,.15); border-color: rgba(212,175,110,.7); }
+.icon-btn.music { right: 22px; }
+.icon-btn.reset { right: 78px; display: none; }
+.icon-btn.reset.visible { display: inline-flex; }
+.icon-btn svg { width: 20px; height: 20px; }
+
+@media (max-width: 540px) {
+  .seal { width: 88px; height: 88px; font-size: 22px; }
+  .letter { padding: 44px 24px 36px; }
+  .glow-orb { width: 480px; height: 480px; }
+}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="petals" id="petals" aria-hidden="true"><svg viewBox="0 0 32 32" class="petal" style="left: 12.0519%; animation-delay: 4.73982s; animation-duration: 12.403s; width: 17.4543px; height: 17.4543px; transform: rotate(254.413deg);"><defs><radialgradient id="pg-d0kcf" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(351.63537577655654,80%,78%)"></stop><stop offset="60%" stop-color="hsl(341.63537577655654,70%,55%)"></stop><stop offset="100%" stop-color="hsl(331.63537577655654,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-d0kcf)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 60.217%; animation-delay: 1.04196s; animation-duration: 21.9519s; width: 31.5907px; height: 31.5907px; transform: rotate(76.4367deg);"><defs><radialgradient id="pg-kky1x" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(341.89491659707886,80%,78%)"></stop><stop offset="60%" stop-color="hsl(331.89491659707886,70%,55%)"></stop><stop offset="100%" stop-color="hsl(321.89491659707886,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-kky1x)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 36.9558%; animation-delay: 5.48269s; animation-duration: 21.1726s; width: 29.1792px; height: 29.1792px; transform: rotate(242.385deg);"><defs><radialgradient id="pg-6cleh" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(343.82698083757197,80%,78%)"></stop><stop offset="60%" stop-color="hsl(333.82698083757197,70%,55%)"></stop><stop offset="100%" stop-color="hsl(323.82698083757197,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-6cleh)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 69.7068%; animation-delay: 8.45542s; animation-duration: 13.1265s; width: 26.6754px; height: 26.6754px; transform: rotate(176.137deg);"><defs><radialgradient id="pg-ionje" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(341.6798512495405,80%,78%)"></stop><stop offset="60%" stop-color="hsl(331.6798512495405,70%,55%)"></stop><stop offset="100%" stop-color="hsl(321.6798512495405,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-ionje)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 5.69824%; animation-delay: 5.1398s; animation-duration: 21.8623s; width: 17.3358px; height: 17.3358px; transform: rotate(71.2417deg);"><defs><radialgradient id="pg-i1fan" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(348.65243355305836,80%,78%)"></stop><stop offset="60%" stop-color="hsl(338.65243355305836,70%,55%)"></stop><stop offset="100%" stop-color="hsl(328.65243355305836,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-i1fan)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 26.6888%; animation-delay: 9.54689s; animation-duration: 18.349s; width: 22.2502px; height: 22.2502px; transform: rotate(174.557deg);"><defs><radialgradient id="pg-vyv0m" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(344.24375727535306,80%,78%)"></stop><stop offset="60%" stop-color="hsl(334.24375727535306,70%,55%)"></stop><stop offset="100%" stop-color="hsl(324.24375727535306,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-vyv0m)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 54.6941%; animation-delay: 10.3604s; animation-duration: 19.6791s; width: 23.2165px; height: 23.2165px; transform: rotate(222.36deg);"><defs><radialgradient id="pg-z07q2" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(348.66994720018323,80%,78%)"></stop><stop offset="60%" stop-color="hsl(338.66994720018323,70%,55%)"></stop><stop offset="100%" stop-color="hsl(328.66994720018323,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-z07q2)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 26.019%; animation-delay: 8.29362s; animation-duration: 17.987s; width: 29.608px; height: 29.608px; transform: rotate(1.84586deg);"><defs><radialgradient id="pg-zaagk" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(345.2481886770601,80%,78%)"></stop><stop offset="60%" stop-color="hsl(335.2481886770601,70%,55%)"></stop><stop offset="100%" stop-color="hsl(325.2481886770601,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-zaagk)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 4.55693%; animation-delay: 1.14975s; animation-duration: 15.4352s; width: 20.1692px; height: 20.1692px; transform: rotate(213.861deg);"><defs><radialgradient id="pg-97oti" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(344.96450901718265,80%,78%)"></stop><stop offset="60%" stop-color="hsl(334.96450901718265,70%,55%)"></stop><stop offset="100%" stop-color="hsl(324.96450901718265,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-97oti)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 24.5663%; animation-delay: 11.1743s; animation-duration: 21.8361s; width: 29.8128px; height: 29.8128px; transform: rotate(278.286deg);"><defs><radialgradient id="pg-tihg4" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(357.68388739311575,80%,78%)"></stop><stop offset="60%" stop-color="hsl(347.68388739311575,70%,55%)"></stop><stop offset="100%" stop-color="hsl(337.68388739311575,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-tihg4)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 53.4717%; animation-delay: 9.06796s; animation-duration: 14.5228s; width: 17.1113px; height: 17.1113px; transform: rotate(149.343deg);"><defs><radialgradient id="pg-owcqi" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(353.626340437061,80%,78%)"></stop><stop offset="60%" stop-color="hsl(343.626340437061,70%,55%)"></stop><stop offset="100%" stop-color="hsl(333.626340437061,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-owcqi)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 7.24241%; animation-delay: 10.9718s; animation-duration: 13.487s; width: 23.6091px; height: 23.6091px; transform: rotate(306.514deg);"><defs><radialgradient id="pg-zcv6w" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(347.76438975745265,80%,78%)"></stop><stop offset="60%" stop-color="hsl(337.76438975745265,70%,55%)"></stop><stop offset="100%" stop-color="hsl(327.76438975745265,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-zcv6w)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 48.0244%; animation-delay: 1.73405s; animation-duration: 13.6689s; width: 24.0312px; height: 24.0312px; transform: rotate(190.868deg);"><defs><radialgradient id="pg-dun92" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(356.711135698605,80%,78%)"></stop><stop offset="60%" stop-color="hsl(346.711135698605,70%,55%)"></stop><stop offset="100%" stop-color="hsl(336.711135698605,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-dun92)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 93.5492%; animation-delay: 6.48204s; animation-duration: 17.4309s; width: 28.2917px; height: 28.2917px; transform: rotate(58.5259deg);"><defs><radialgradient id="pg-7o4x4" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(354.9353846925213,80%,78%)"></stop><stop offset="60%" stop-color="hsl(344.9353846925213,70%,55%)"></stop><stop offset="100%" stop-color="hsl(334.9353846925213,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-7o4x4)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 38.3007%; animation-delay: 9.10596s; animation-duration: 18.4764s; width: 17.0169px; height: 17.0169px; transform: rotate(76.2994deg);"><defs><radialgradient id="pg-r8d3o" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(355.7776421067504,80%,78%)"></stop><stop offset="60%" stop-color="hsl(345.7776421067504,70%,55%)"></stop><stop offset="100%" stop-color="hsl(335.7776421067504,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-r8d3o)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 36.5242%; animation-delay: 7.15836s; animation-duration: 14.2966s; width: 17.9188px; height: 17.9188px; transform: rotate(61.4811deg);"><defs><radialgradient id="pg-1usb3" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(352.5757087296949,80%,78%)"></stop><stop offset="60%" stop-color="hsl(342.5757087296949,70%,55%)"></stop><stop offset="100%" stop-color="hsl(332.5757087296949,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-1usb3)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 31.3154%; animation-delay: 0.763997s; animation-duration: 16.0512s; width: 16.1889px; height: 16.1889px; transform: rotate(333.039deg);"><defs><radialgradient id="pg-ujj26" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(359.1438129017393,80%,78%)"></stop><stop offset="60%" stop-color="hsl(349.1438129017393,70%,55%)"></stop><stop offset="100%" stop-color="hsl(339.1438129017393,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-ujj26)"></path></svg><svg viewBox="0 0 32 32" class="petal" style="left: 37.9048%; animation-delay: 1.22221s; animation-duration: 20.7367s; width: 25.4047px; height: 25.4047px; transform: rotate(276.707deg);"><defs><radialgradient id="pg-egpfj" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl(344.7084172472772,80%,78%)"></stop><stop offset="60%" stop-color="hsl(334.7084172472772,70%,55%)"></stop><stop offset="100%" stop-color="hsl(324.7084172472772,75%,38%)"></stop></radialgradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#pg-egpfj)"></path></svg><span class="sparkle" style="left: 27.4479%; width: 3.14321px; height: 3.14321px; animation-delay: 0.351004s; animation-duration: 8.06002s;"></span><span class="sparkle" style="left: 68.5816%; width: 2.0543px; height: 2.0543px; animation-delay: 8.79405s; animation-duration: 11.636s;"></span><span class="sparkle" style="left: 23.9074%; width: 3.96721px; height: 3.96721px; animation-delay: 5.09017s; animation-duration: 8.52655s;"></span><span class="sparkle" style="left: 40.46%; width: 4.75129px; height: 4.75129px; animation-delay: 1.62613s; animation-duration: 14.6844s;"></span><span class="sparkle" style="left: 30.1776%; width: 3.73841px; height: 3.73841px; animation-delay: 5.35911s; animation-duration: 14.6119s;"></span><span class="sparkle" style="left: 89.2756%; width: 4.76072px; height: 4.76072px; animation-delay: 7.58034s; animation-duration: 13.2749s;"></span><span class="sparkle" style="left: 84.8077%; width: 2.96963px; height: 2.96963px; animation-delay: 1.09939s; animation-duration: 13.9974s;"></span><span class="sparkle" style="left: 68.2528%; width: 2.76144px; height: 2.76144px; animation-delay: 3.25714s; animation-duration: 10.2195s;"></span><span class="sparkle" style="left: 34.4405%; width: 4.73822px; height: 4.73822px; animation-delay: 8.78331s; animation-duration: 13.0729s;"></span><span class="sparkle" style="left: 52.6957%; width: 4.39132px; height: 4.39132px; animation-delay: 4.2861s; animation-duration: 14.7896s;"></span><span class="sparkle" style="left: 84.4966%; width: 3.02764px; height: 3.02764px; animation-delay: 3.00258s; animation-duration: 9.29938s;"></span><span class="sparkle" style="left: 8.93397%; width: 3.12254px; height: 3.12254px; animation-delay: 7.36001s; animation-duration: 11.4003s;"></span><span class="sparkle" style="left: 87.29%; width: 2.7431px; height: 2.7431px; animation-delay: 1.80901s; animation-duration: 9.22606s;"></span><span class="sparkle" style="left: 93.3082%; width: 2.91558px; height: 2.91558px; animation-delay: 7.79632s; animation-duration: 13.9685s;"></span><span class="sparkle" style="left: 23.9894%; width: 2.71698px; height: 2.71698px; animation-delay: 5.1678s; animation-duration: 12.8397s;"></span><span class="sparkle" style="left: 35.4593%; width: 2.3753px; height: 2.3753px; animation-delay: 7.2235s; animation-duration: 13.6614s;"></span><span class="sparkle" style="left: 73.97%; width: 2.84794px; height: 2.84794px; animation-delay: 6.77544s; animation-duration: 14.2963s;"></span><span class="sparkle" style="left: 72.775%; width: 3.82334px; height: 3.82334px; animation-delay: 7.32823s; animation-duration: 13.6954s;"></span><span class="sparkle" style="left: 14.46%; width: 4.53121px; height: 4.53121px; animation-delay: 6.87852s; animation-duration: 14.9363s;"></span><span class="sparkle" style="left: 18.7564%; width: 2.34712px; height: 2.34712px; animation-delay: 1.72832s; animation-duration: 14.618s;"></span><span class="sparkle" style="left: 76.8865%; width: 2.97571px; height: 2.97571px; animation-delay: 2.93164s; animation-duration: 10.6862s;"></span><span class="sparkle" style="left: 47.6218%; width: 3.85351px; height: 3.85351px; animation-delay: 1.59561s; animation-duration: 11.8981s;"></span><span class="sparkle" style="left: 59.7976%; width: 3.08818px; height: 3.08818px; animation-delay: 2.06328s; animation-duration: 9.56639s;"></span><span class="sparkle" style="left: 35.01%; width: 4.43818px; height: 4.43818px; animation-delay: 8.96598s; animation-duration: 8.47039s;"></span><span class="sparkle" style="left: 92.299%; width: 3.39991px; height: 3.39991px; animation-delay: 7.62391s; animation-duration: 12.2897s;"></span><span class="sparkle" style="left: 18.4447%; width: 3.1171px; height: 3.1171px; animation-delay: 4.37473s; animation-duration: 9.50239s;"></span><span class="sparkle" style="left: 70.3094%; width: 2.91304px; height: 2.91304px; animation-delay: 0.660457s; animation-duration: 13.682s;"></span><span class="sparkle" style="left: 84.2233%; width: 2.79649px; height: 2.79649px; animation-delay: 7.89367s; animation-duration: 7.40754s;"></span><span class="sparkle" style="left: 49.1322%; width: 2.25805px; height: 2.25805px; animation-delay: 6.0092s; animation-duration: 7.93472s;"></span><span class="sparkle" style="left: 96.9726%; width: 2.9889px; height: 2.9889px; animation-delay: 7.43818s; animation-duration: 8.72115s;"></span><span class="sparkle" style="left: 73.0718%; width: 4.51276px; height: 4.51276px; animation-delay: 5.67518s; animation-duration: 12.1227s;"></span><span class="sparkle" style="left: 34.8226%; width: 4.16273px; height: 4.16273px; animation-delay: 7.2642s; animation-duration: 14.7359s;"></span><span class="sparkle" style="left: 28.7133%; width: 4.94516px; height: 4.94516px; animation-delay: 3.10326s; animation-duration: 14.5911s;"></span><span class="sparkle" style="left: 14.6106%; width: 2.03808px; height: 2.03808px; animation-delay: 7.11096s; animation-duration: 12.7367s;"></span><span class="sparkle" style="left: 24.6405%; width: 3.67701px; height: 3.67701px; animation-delay: 4.64291s; animation-duration: 9.29035s;"></span><span class="sparkle" style="left: 4.96359%; width: 2.1258px; height: 2.1258px; animation-delay: 1.30256s; animation-duration: 13.2516s;"></span></div>
+  <div class="glow-orb" aria-hidden="true"></div>
+
+  <!-- Music toggle -->
+  <button class="icon-btn music" id="musicBtn" aria-label="Reproducir música" title="Reproducir música">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="musicIcon">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- Reset -->
+  <button class="icon-btn reset" id="resetBtn" aria-label="Cerrar carta" title="Cerrar la carta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="1 4 1 10 7 10"></polyline>
+      <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+    </svg>
+  </button>
+
+  <main class="stage">
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope">
+        <div class="envelope-body"></div>
+
+        <!-- Gold corners -->
+        <svg class="gold-accent tl" viewBox="0 0 64 64"><defs><lineargradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5d98a"></stop><stop offset="50%" stop-color="#c79a3e"></stop><stop offset="100%" stop-color="#7a5a1f"></stop></lineargradient></defs><g fill="none" stroke="url(#g1)" stroke-width="1.4" stroke-linecap="round"><path d="M4 32 C4 16, 16 4, 32 4"></path><path d="M10 32 C10 22, 22 10, 32 10"></path><circle cx="32" cy="10" r="1.6" fill="#c79a3e" stroke="none"></circle><circle cx="10" cy="32" r="1.6" fill="#c79a3e" stroke="none"></circle><path d="M14 14 q4 -2 8 0 M14 14 q-2 4 0 8"></path></g></svg>
+        <svg class="gold-accent tr" viewBox="0 0 64 64"><g fill="none" stroke="url(#g1)" stroke-width="1.4" stroke-linecap="round"><path d="M4 32 C4 16, 16 4, 32 4"></path><path d="M10 32 C10 22, 22 10, 32 10"></path><circle cx="32" cy="10" r="1.6" fill="#c79a3e" stroke="none"></circle><circle cx="10" cy="32" r="1.6" fill="#c79a3e" stroke="none"></circle><path d="M14 14 q4 -2 8 0 M14 14 q-2 4 0 8"></path></g></svg>
+        <svg class="gold-accent bl" viewBox="0 0 64 64"><g fill="none" stroke="url(#g1)" stroke-width="1.4" stroke-linecap="round"><path d="M4 32 C4 16, 16 4, 32 4"></path><path d="M10 32 C10 22, 22 10, 32 10"></path><circle cx="32" cy="10" r="1.6" fill="#c79a3e" stroke="none"></circle><circle cx="10" cy="32" r="1.6" fill="#c79a3e" stroke="none"></circle><path d="M14 14 q4 -2 8 0 M14 14 q-2 4 0 8"></path></g></svg>
+        <svg class="gold-accent br" viewBox="0 0 64 64"><g fill="none" stroke="url(#g1)" stroke-width="1.4" stroke-linecap="round"><path d="M4 32 C4 16, 16 4, 32 4"></path><path d="M10 32 C10 22, 22 10, 32 10"></path><circle cx="32" cy="10" r="1.6" fill="#c79a3e" stroke="none"></circle><circle cx="10" cy="32" r="1.6" fill="#c79a3e" stroke="none"></circle><path d="M14 14 q4 -2 8 0 M14 14 q-2 4 0 8"></path></g></svg>
+
+        <div class="envelope-flap"></div>
+
+        <button class="seal" id="openBtn" aria-label="Abrir la carta">
+          <span style="transform: translateY(-2px);">J&nbsp;♡&nbsp;N</span>
+        </button>
+
+        <span class="hint" id="hint">Haz clic en el sello</span>
+      </div>
+
+      <article class="letter" id="letter" aria-hidden="true">
+        <h1>Para Nany</h1>
+        <div class="ornament" aria-hidden="true">❦ ❦ ❦</div>
+        <h2>Lo que siento por ti</h2>
+        <p class="first">Si tan solo pudieras sentir todo lo que este corazón late por ti, no tendrías ni la más mínima duda del amor que te tengo.</p>
+        <p>Si tan solo este pecho fuera un poco más transparente, podrías ver cómo se acelera y se llena de emoción cada vez que escucha tu nombre.</p>
+        <p>Si tan solo pudiera prestarte mis ojos, comprenderías con cuánto cariño, admiración y ternura te miro siempre.</p>
+        <p>Y si tan solo pudiera prestarte este corazón, sentirías en cada uno de sus latidos la verdad, la profundidad y la inmensidad de todo lo que siento por ti.</p>
+        <div class="signature">
+          Con amor,<br>Jota
+          <small>— para siempre tuyo —</small>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+</div>
+
+<script>
+/* ============ Configurable ============ */
+const MUSIC_URL = "";
+
+/* ============ Petals & sparkles ============ */
+const petalsRoot = document.getElementById("petals");
+function createPetal(left, delay, dur, size, rotate, hue) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox","0 0 32 32");
+  svg.setAttribute("class","petal");
+  svg.style.left = left + "%";
+  svg.style.animationDelay = delay + "s";
+  svg.style.animationDuration = dur + "s";
+  svg.style.width = size + "px";
+  svg.style.height = size + "px";
+  svg.style.transform = "rotate(" + rotate + "deg)";
+  const id = "pg-" + Math.random().toString(36).slice(2,7);
+  svg.innerHTML = '<defs><radialGradient id="'+id+'" cx="35%" cy="30%"><stop offset="0%" stop-color="hsl('+hue+',80%,78%)"/><stop offset="60%" stop-color="hsl('+(hue-10)+',70%,55%)"/><stop offset="100%" stop-color="hsl('+(hue-20)+',75%,38%)"/></radialGradient></defs><path d="M16 2 C22 8, 28 14, 22 24 C19 29, 13 29, 10 24 C4 14, 10 8, 16 2 Z" fill="url(#'+id+')"/>';
+  petalsRoot.appendChild(svg);
+}
+for (let i = 0; i < 18; i++) {
+  createPetal(Math.random()*100, Math.random()*12, 12+Math.random()*10, 14+Math.random()*18, Math.random()*360, 340+Math.random()*20);
+}
+for (let i = 0; i < 36; i++) {
+  const sp = document.createElement("span");
+  sp.className = "sparkle";
+  const s = 2 + Math.random()*3;
+  sp.style.left = (Math.random()*100) + "%";
+  sp.style.width = s + "px";
+  sp.style.height = s + "px";
+  sp.style.animationDelay = (Math.random()*9) + "s";
+  sp.style.animationDuration = (7+Math.random()*8) + "s";
+  petalsRoot.appendChild(sp);
+}
+
+/* ============ Hearts burst ============ */
+const heartsRoot = document.getElementById("hearts");
+function burstHearts() {
+  heartsRoot.innerHTML = "";
+  const ns = "http://www.w3.org/2000/svg";
+  for (let i = 0; i < 22; i++) {
+    const dx = (Math.random()-0.5)*90;
+    const delay = Math.random()*1.4;
+    const scale = 0.7 + Math.random()*1.1;
+    const rot = Math.random()*80 - 40;
+    const size = 18 + Math.random()*22;
+    const hue = 340 + Math.random()*18;
+    const svg = document.createElementNS(ns,"svg");
+    svg.setAttribute("class","heart");
+    svg.setAttribute("viewBox","0 0 24 24");
+    svg.style.width = size+"px"; svg.style.height = size+"px";
+    svg.style.animationDelay = delay+"s";
+    svg.style.setProperty("--dx", dx+"vw");
+    svg.style.setProperty("--scale", scale);
+    svg.style.setProperty("--rot", rot+"deg");
+    svg.innerHTML = '<path fill="hsl('+hue+',75%,60%)" stroke="hsl('+hue+',75%,50%)" stroke-width="1.2" stroke-linejoin="round" d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/>';
+    heartsRoot.appendChild(svg);
+  }
+  setTimeout(() => { heartsRoot.innerHTML = ""; }, 4500);
+}
+
+/* ============ Open / Reset ============ */
+const envelope = document.getElementById("envelope");
+const letter   = document.getElementById("letter");
+const openBtn  = document.getElementById("openBtn");
+const resetBtn = document.getElementById("resetBtn");
+const hint     = document.getElementById("hint");
+
+let opened = false;
+function openLetter() {
+  if (opened) return;
+  opened = true;
+  envelope.classList.add("opened");
+  letter.classList.add("show");
+  letter.setAttribute("aria-hidden","false");
+  hint.style.display = "none";
+  resetBtn.classList.add("visible");
+  burstHearts();
+}
+function resetLetter() {
+  opened = false;
+  envelope.classList.remove("opened");
+  letter.classList.remove("show");
+  letter.setAttribute("aria-hidden","true");
+  hint.style.display = "";
+  resetBtn.classList.remove("visible");
+  heartsRoot.innerHTML = "";
+}
+openBtn.addEventListener("click", openLetter);
+resetBtn.addEventListener("click", resetLetter);
+
+/* ============ Music toggle ============ */
+const audio = new Audio(MUSIC_URL);
+audio.loop = true;
+audio.volume = 0.45;
+audio.preload = "auto";
+let musicOn = false;
+
+const musicBtn  = document.getElementById("musicBtn");
+const musicIcon = document.getElementById("musicIcon");
+const ICON_MUTED = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+const ICON_PLAY  = '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>';
+
+musicBtn.addEventListener("click", async () => {
+  if (musicOn) {
+    audio.pause();
+    musicOn = false;
+    musicIcon.innerHTML = ICON_MUTED;
+    musicBtn.title = "Reproducir música";
+  } else {
+    try {
+      await audio.play();
+      musicOn = true;
+      musicIcon.innerHTML = ICON_PLAY;
+      musicBtn.title = "Pausar música";
+    } catch (e) {
+      console.warn("No se pudo reproducir la música:", e);
+    }
+  }
+});
+</script>
+<script defer="" src="./Para Nany — Una carta de amor_files/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;7f7b0fd8732c4326aae4b9d58d5c514a&quot;,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+</body></html>
